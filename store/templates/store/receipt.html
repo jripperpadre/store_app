@@ -1,0 +1,34 @@
+{% extends 'store/base.html' %}
+{% load custom_filters %}
+{% block content %}
+<div class="receipt bg-white p-4 border">
+    <h4>🧾 JVICK COLLECTION</h4>
+    <p><strong>Date:</strong> {{ sale.created_at|date:"Y-m-d H:i" }}</p>
+    <p><strong>Customer:</strong> {{ sale.customer.name|default:"Walk-in Customer" }}</p>
+    <hr>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₦{{ item.price }}</td>
+                <td>₦{{ item.quantity|multiply:item.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <hr>
+    <p><strong>Total:</strong> ₦{{ sale.total }}</p>
+    <p><strong>Paid by:</strong> {{ sale.payment_method|default:"Cash" }}</p>
+</div>
+<a class="btn btn-secondary mt-3" onclick="window.print()">🖨️ Print</a>
+{% endblock %}

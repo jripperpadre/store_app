@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>JVICK COLLECTION - Master Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; }
+        h2, h3 { color: #333; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 6px; text-align: left; }
+        th { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h2>📊 JVICK COLLECTION - Master Report</h2>
+
+    <!-- Sales -->
+    <h3>💰 Sales Summary</h3>
+    <p>Total Sales: ₦{{ total_sales }}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th><th>Customer</th><th>Total</th><th>Staff</th><th>Branch</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale.created_at|date:"Y-m-d H:i" }}</td>
+                <td>{{ sale.customer.name }}</td>
+                <td>₦{{ sale.total }}</td>
+                <td>{{ sale.user.username }}</td>
+                <td>{{ sale.user.staffprofile.branch.name }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No sales found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Inventory -->
+    <h3>📦 Inventory Report</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th><th>Stock</th><th>Price</th><th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>₦{{ product.price }}</td>
+                <td>{% if product.quantity < 5 %}⚠ Low Stock{% else %}✅ OK{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No products found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Expenses -->
+    <h3>💸 Expenses Report</h3>
+    <p>Total Expenses: ₦{{ total_expenses }}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th><th>Description</th><th>Amount</th><th>Branch</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for exp in expenses %}
+            <tr>
+                <td>{{ exp.created_at|date:"Y-m-d" }}</td>
+                <td>{{ exp.description }}</td>
+                <td>₦{{ exp.amount }}</td>
+                <td>{{ exp.branch.name }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No expenses found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Profit -->
+    <h3>📈 Profit / Loss Summary</h3>
+    <p>Net Profit: ₦{{ net_profit }}</p>
+
+    <!-- Returns -->
+    <h3>↩ Product Returns</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th><th>Product</th><th>Qty</th><th>Reason</th><th>Staff</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ret in returns %}
+            <tr>
+                <td>{{ ret.created_at|date:"Y-m-d" }}</td>
+                <td>{{ ret.product.name }}</td>
+                <td>{{ ret.quantity }}</td>
+                <td>{{ ret.reason }}</td>
+                <td>{{ ret.user.username }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No returns found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

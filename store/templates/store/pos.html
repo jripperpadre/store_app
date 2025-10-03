@@ -1,0 +1,29 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h2>🛒 Point of Sale</h2>
+<form method="post">
+    {% csrf_token %}
+    
+    <h4>Add Product</h4>
+    {{ sale_form.as_p }}
+    <button type="submit" name="action" value="add" class="btn btn-primary">➕ Add to Cart</button>
+    
+    <hr>
+    <h4>🛍 Cart</h4>
+    {% if cart %}
+        <ul class="list-group mb-3">
+            {% for item in cart %}
+                <li class="list-group-item d-flex justify-content-between">
+                    {{ item.name }} (x{{ item.quantity }})
+                    <span>₦{{ item.price|floatformat:2 }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+        <p><strong>Total:</strong> ₦{{ total|floatformat:2 }}</p>
+        <button type="submit" name="action" value="complete" class="btn btn-success">💳 Complete Sale</button>
+    {% else %}
+        <p class="text-muted">Cart is empty.</p>
+    {% endif %}
+</form>
+{% endblock %}

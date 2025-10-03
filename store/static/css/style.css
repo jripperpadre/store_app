@@ -1,0 +1,21 @@
+body {
+    background-color: #f8f9fa;
+}
+.navbar {
+    background-color: #343a40;
+}
+.card {
+    border-radius: 8px;
+}
+body {
+    padding-top: 60px;
+    background-color: #f8f9fa;
+}
+.card-title {
+    font-weight: bold;
+}
+.receipt {
+    width: 350px;
+    margin: auto;
+    background: white;
+}

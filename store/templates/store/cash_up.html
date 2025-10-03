@@ -1,0 +1,71 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h2>💰 Daily Cash-Up</h2>
+
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success">💾 Save Shift Report</button>
+    <a href="{% url 'cash_up_pdf' %}" target="_blank" class="btn btn-primary">📄 Download PDF</a>
+</form>
+
+<h4 class="mt-4">Today’s Summary</h4>
+<ul class="list-group mb-4">
+    <li class="list-group-item">Total Sales: ₦{{ sales_total }}</li>
+    <li class="list-group-item">Total Expenses: ₦{{ expenses_total }}</li>
+    <li class="list-group-item fw-bold">Profit: ₦{{ profit }}</li>
+</ul>
+
+<!-- ====================== -->
+<!-- 📊 Today's Sales Table -->
+<!-- ====================== -->
+<h4>🛒 Sales Today</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Customer</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if sales %}
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale.created_at|date:"H:i" }}</td>
+                <td>{{ sale.customer.name|default:"Walk-in" }}</td>
+                <td>₦{{ sale.total }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="3" class="text-center text-muted">No sales today</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<!-- ====================== -->
+<!-- 💸 Today's Expenses -->
+<!-- ====================== -->
+<h4>💸 Expenses Today</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Description</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if expenses %}
+            {% for exp in expenses %}
+            <tr>
+                <td>{{ exp.created_at|date:"H:i" }}</td>
+                <td>{{ exp.description }}</td>
+                <td>₦{{ exp.amount }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="3" class="text-center text-muted">No expenses today</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+{% endblock %}

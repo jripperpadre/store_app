@@ -1,0 +1,11 @@
+{% extends 'store/base.html' %}
+{% load custom_filters %}
+{% block content %}
+<h2>🔁 Return Product</h2>
+<p>Are you sure you want to return product: <strong>{{ item.product.name }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">✅ Confirm Return</button>
+    <a href="{% url 'reports' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

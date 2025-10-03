@@ -1,0 +1,31 @@
+{% extends 'store/base.html' %}
+{% load custom_filters %}
+{% block content %}
+<h2>Customers</h2>
+<a href="{% url 'add_customer' %}" class="btn btn-primary mb-3">➕ Add Customer</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Branch</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for customer in customers %}
+        <tr>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.phone }}</td>
+            <td>{{ customer.email }}</td>
+            <td>{{ customer.branch }}</td>
+            <td>
+                <a href="{% url 'edit_customer' customer.id %}" class="btn btn-sm btn-warning">✏️ Edit</a>
+                <a href="{% url 'delete_customer' customer.id %}" class="btn btn-sm btn-danger">🗑️ Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
